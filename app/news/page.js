@@ -1,9 +1,10 @@
 import { DUMMY_NEWS } from "@/dummy-news";
 import NewsList from "@/components/news-list";
-export default function Newspage() {
+
+export default function NewsPage() {
   return (
     <>
-      <h1>News </h1>
+      <h1>News Page!</h1>
       <NewsList news={DUMMY_NEWS} />
     </>
   );

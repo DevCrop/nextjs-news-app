@@ -1,7 +1,8 @@
-export default function NewsNotFoundPage() {
+export default function NewsNotFound() {
   return (
     <div id="error">
-      <h1>Not Found! News</h1>
+      <h1>Not Found!</h1>
+      <p>Unforutntamny, we cound not find the reuqest aeritcle.</p>
     </div>
   );
 }
