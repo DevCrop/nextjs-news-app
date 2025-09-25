@@ -1,9 +1,10 @@
-import { DUMMY_NEWS } from "@/dummy-news";
+import ModalBackdrop from "@/components/modal-backdrop";
+import { getNewsItem } from "@/lib/news";
 import { notFound } from "next/navigation";
 
-export default function InterceptedImagePage({ params }) {
+export default async function InterceptedImagePage({ params }) {
   const newsItemSlug = params.slug;
-  const newsItem = DUMMY_NEWS.find((newItem) => newItem.slug === newsItemSlug);
+  const newsItem = await getNewsItem(newsItemSlug);
 
   if (!newsItem) {
     notFound();
@@ -11,7 +12,7 @@ export default function InterceptedImagePage({ params }) {
 
   return (
     <>
-      <div className="modal-backdrop"></div>
+      <ModalBackdrop />
       <dialog className="modal" open>
         <div>
           <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
